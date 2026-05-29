@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Áureo Films • Criativos Cinematográficos para Joalherias Premium</title>
+  <meta name="description" content="Não vendemos vídeos. Vendemos joias que se vendem sozinhas. Criativos cinematográficos com foco em conversão para joalherias de alto ticket.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600&amp;family=Instrument+Sans:wght@500;600&amp;display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <style>
+    :root {
+      --gold: #C5A46E;
+      --gold-bright: #E8D5A3;
+      --gold-dark: #8C6F3E;
+      --black: #050505;
+      --black-2: #0A0A0A;
+    }
+
+    body {
+      font-family: 'Inter', system_ui, sans-serif;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .font-instrument {
+      font-family: 'Instrument Sans', 'Inter', system_ui, sans-serif;
+    }
+
+    /* Cinematic Dark Luxury Theme */
+    .cinematic-bg {
+      background-color: #050505;
+    }
+
+    .section-dark {
+      background-color: #0A0A0A;
+    }
+
+    .gold {
+      color: #C5A46E;
+    }
+
+    .gold-bright {
+      color: #E8D5A3;
+    }
+
+    .text-gold {
+      color: #C5A46E;
+    }
+
+    .bg-gold {
+      background-color: #C5A46E;
+    }
+
+    .border-gold {
+      border-color: #C5A46E;
+    }
+
+    /* Dramatic Typography */
+    .headline {
+      font-size: clamp(2.75rem, 8vw, 5.25rem);
+      line-height: 0.92;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .section-title {
+      font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+      line-height: 0.95;
+      letter-spacing: -0.035em;
+    }
+
+    /* Film Grain Overlay */
+    .film-grain::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 3px 3px;
+      pointer-events: none;
+      z-index: 1;
+      mix-blend-mode: screen;
+    }
+
+    .film-grain-subtle::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27100%27 height=%27100%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.8%27 numOctaves=%273%27/%3E%3C/filter%3E%3Crect width=%27100%27 height=%27100%27 filter=%27url(%23n)%27 opacity=%270.06%27/%3E%3C/svg%27');
+      background-size: cover;
+      pointer-events: none;
+      z-index: 1;
+      mix-blend-mode: screen;
+    }
+
+    /* Gold Gradient Text */
+    .gold-gradient {
+      background: linear-gradient(135deg, #E8D5A3 0%, #C5A46E 45%, #8C6F3E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Premium Exclusive Buttons - Modern Luxury */
+    .btn-premium {
+      position: relative;
+      background: linear-gradient(145deg, #C5A46E 0%, #A17E48 100%);
+      color: #050505;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      transition: all 0.4s cubic-bezier(0.23, 1.0, 0.32, 1);
+      box-shadow: 
+        0 4px 20px -4px rgb(0 0 0 / 0.4),
+        inset 0 1px 0 rgba(255,255,255,0.45),
+        inset 0 -1px 0 rgba(0,0,0,0.25);
+      overflow: hidden;
+    }
+    
+    .btn-premium::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.35),
+        transparent
+      );
+      transition: left 0.7s;
+    }
+    
+    .btn-premium:hover::before {
+      left: 250%;
+    }
+    
+    .btn-premium:hover {
+      transform: translateY(-2px);
+      box-shadow: 
+        0 12px 35px -8px rgb(0 0 0 / 0.5),
+        0 0 0 1px rgba(197,164,110,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.5);
+      background: linear-gradient(145deg, #D4B57A 0%, #B38A54 100%);
+    }
+
+    .btn-premium-outline {
+      background: transparent;
+      border: 1.5px solid #C5A46E;
+      color: #E8D5A3;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: all 0.35s cubic-bezier(0.23, 1.0, 0.32, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-premium-outline:hover {
+      background: #C5A46E;
+      color: #050505;
+      border-color: #C5A46E;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 25px -6px rgb(197 164 110 / 0.3);
+    }
+
+    .btn-whatsapp {
+      background: #0A0A0A;
+      border: 1.5px solid #C5A46E;
+      color: #E8D5A3;
+      font-weight: 600;
+      transition: all 0.35s cubic-bezier(0.23, 1.0, 0.32, 1);
+    }
+    
+    .btn-whatsapp:hover {
+      background: #C5A46E;
+      color: #050505;
+      border-color: #C5A46E;
+    }
+
+    /* Luxury Cards */
+    .luxury-card {
+      background: #0F0F0F;
+      border: 1px solid rgba(197, 164, 110, 0.12);
+      transition: all 0.4s cubic-bezier(0.23, 1.0, 0.32, 1);
+    }
+    
+    .luxury-card:hover {
+      border-color: rgba(197, 164, 110, 0.35);
+      transform: translateY(-4px);
+    }
+
+    .package-card {
+      background: #0A0A0A;
+      border: 1px solid rgba(197, 164, 110, 0.15);
+      transition: all 0.4s cubic-bezier(0.23, 1.0, 0.32, 1);
+    }
+
+    .package-card.recommended {
+      border-color: #C5A46E;
+      background: #0F0F0F;
+      box-shadow: 0 25px 60px -15px rgb(0 0 0 / 0.6),
+                  0 0 0 1px rgba(197, 164, 110, 0.15);
+    }
+
+    .package-card:hover:not(.recommended) {
+      border-color: rgba(197, 164, 110, 0.3);
+      transform: translateY(-3px);
+    }
+
+    /* Step Cards */
+    .step-card {
+      background: #0A0A0A;
+      border: 1px solid rgba(197, 164, 110, 0.1);
+    }
+
+    /* Portfolio Video Cards */
+    .reel-card {
+      position: relative;
+      overflow: hidden;
+      background: #0A0A0A;
+      border: 1px solid rgba(197, 164, 110, 0.1);
+      aspect-ratio: 9 / 16;
+      transition: all 0.5s cubic-bezier(0.23, 1.0, 0.32, 1);
+    }
+    
+    .reel-card:hover {
+      border-color: #C5A46E;
+      transform: scale(1.015);
+    }
+
+    .reel-card .play-icon {
+      transition: all 0.3s ease;
+    }
+    
+    .reel-card:hover .play-icon {
+      transform: scale(1.1);
+      background: rgba(197, 164, 110, 0.95);
+    }
+
+    /* Cinematic Hero */
+    .hero-bg {
+      background: linear-gradient(
+        to bottom, 
+        rgba(5,5,5,0.52) 0%, 
+        rgba(5,5,5,0.72) 38%, 
+        rgba(5,5,5,0.96) 100%
+      ), url('https://images.unsplash.com/photo-1603561591411-07134e71a2a9?q=80&w=2400&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center 48%;
+    }
+
+    /* Strong masculine typography */
+    .cinematic-text {
+      text-shadow: 0 2px 20px rgba(0,0,0,0.6);
+    }
+
+    /* Subtle gold lines */
+    .gold-line {
+      height: 1px;
+      background: linear-gradient(to right, transparent, #C5A46E, transparent);
+    }
+
+    /* Modal */
+    .modal {
+      animation: modalEnter 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    @keyframes modalEnter {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Scrollbar luxury */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5A46E;
+      border-radius: 3px;
+    }
+
+    /* Mobile optimizations */
+    @media (max-width: 768px) {
+      .headline {
+        font-size: 2.65rem;
+        line-height: 0.95;
+      }
+    }
+  </style>
+</head>
+<body class="cinematic-bg text-[#F5F5F5] overflow-x-hidden">
+
+  <!-- NAV -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#050505]/95 backdrop-blur-lg border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-7 h-7 rounded-full bg-gradient-to-br from-[#E8D5A3] to-[#C5A46E] flex items-center justify-center">
+          <span class="text-[#050505] font-bold text-sm tracking-[-1px]">A</span>
+        </div>
+        <div>
+          <div class="font-display text-2xl tracking-[-1.5px] leading-none text-white">ÁUREO</div>
+          <div class="text-[9px] text-[#C5A46E] tracking-[3px] -mt-0.5">FILMS</div>
+        </div>
+      </div>
+
+      <div class="hidden md:flex items-center gap-10 text-sm font-medium tracking-wide">
+        <a href="#problema" class="hover:text-[#C5A46E] transition-colors">O Problema</a>
+        <a href="#como-funciona" class="hover:text-[#C5A46E] transition-colors">Como Funciona</a>
+        <a href="#pacotes" class="hover:text-[#C5A46E] transition-colors">Pacotes</a>
+        <a href="#portfolio" class="hover:text-[#C5A46E] transition-colors">Portfólio</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="https://wa.me/5554981065223?text=Ol%C3%A1%20Matheus%2C%20quero%20conversar%20sobre%20os%20criativos%20da%20%C3%81ureo%20Films" 
+           target="_blank"
+           class="hidden md:block btn-premium-outline px-7 py-3 text-sm font-semibold rounded-xl tracking-wide">
+          FALAR NO WHATSAPP
+        </a>
+        
+        <!-- Mobile Menu -->
+        <button id="mobile-menu-btn"
+                class="md:hidden w-11 h-11 flex items-center justify-center border border-white/20 rounded-xl">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="relative min-h-[100dvh] flex items-center pt-20 overflow-hidden">
+    <!-- 
+      ============================================
+      HERO CINEMÁTICO - RECOMENDADO: VÍDEO DE FUNDO
+      ============================================
+      Para o máximo impacto (estilo que você quer), substitua por um vídeo seu:
+      
+      1. Coloque um vídeo cinematográfico (ex: "Palácio Das Jóias 17-03 MM.mp4" ou "Criativo 01.mp4") na pasta assets/video/
+      2. Troque o bloco abaixo pelo vídeo:
+      
+      <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover z-0">
+        <source src="assets/video/seu-video-cinematografico.mp4" type="video/mp4">
+      </video>
+      
+      Imagens alternativas boas para 18k chains / pendants / diamantes:
+      - https://images.unsplash.com/photo-1603561591411-07134e71a2a9 (gold chains dramatic)
+      - https://images.unsplash.com/photo-1605100804763-247f67b3557e (luxury gold jewelry)
+    -->
+    <div class="hero-bg absolute inset-0 z-0"></div>
+    
+    <!-- Extra dramatic overlay -->
+    <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/50 to-black z-10"></div>
+    <div class="absolute inset-0 film-grain-subtle z-20 pointer-events-none"></div>
+
+    <div class="relative z-30 max-w-5xl mx-auto px-6 pt-12 pb-20 text-center">
+      <div class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full border border-white/20 bg-white/5 text-xs tracking-[3px] mb-8">
+        ESTÚDIO DE CONVERSÃO CINEMATOGRÁFICA
+      </div>
+
+      <h1 class="headline font-display text-white leading-none tracking-[-0.045em] mb-6">
+        NÃO VENDEMOS VÍDEOS.<br>
+        <span class="gold-gradient">VENDERMOS JOIAS</span><br>
+        QUE SE VENDEM SOZINHAS.
+      </h1>
+
+      <p class="max-w-2xl mx-auto text-2xl md:text-[27px] text-[#D1D1D1] tracking-[-0.015em] mb-5">
+        Criativos cinematográficos com foco em conversão<br class="hidden md:block"> para joalherias premium.
+      </p>
+
+      <div class="flex flex-col items-center gap-4 mt-10">
+        <a href="#pacotes" 
+           class="btn-premium inline-flex items-center justify-center gap-3 text-xl px-14 py-6 rounded-2xl font-semibold tracking-[-0.2px]">
+          QUERO AUMENTAR MINHAS VENDAS
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </a>
+        
+        <a href="#portfolio" 
+           class="btn-premium-outline inline-flex items-center gap-2.5 px-8 py-3.5 rounded-2xl text-sm font-semibold tracking-wider">
+          VER EXEMPLOS CINEMATOGRÁFICOS
+        </a>
+        
+        <p class="text-sm text-[#A1A1A1] tracking-wide mt-1">Sem compromisso • Resposta em até 2 horas</p>
+      </div>
+
+      <!-- Social Proof -->
+      <div class="mt-16 pt-8 border-t border-white/10">
+        <div class="flex flex-col md:flex-row items-center justify-center gap-x-10 gap-y-3 text-sm">
+          <div class="flex items-center gap-3">
+            <div class="flex -space-x-1">
+              <div class="w-6 h-6 rounded-full bg-[#C5A46E] ring-2 ring-[#050505]"></div>
+              <div class="w-6 h-6 rounded-full bg-[#8C6F3E] ring-2 ring-[#050505]"></div>
+              <div class="w-6 h-6 rounded-full bg-[#E8D5A3] ring-2 ring-[#050505]"></div>
+            </div>
+            <span class="text-[#C5A46E] font-semibold">+21 vendas em 14 dias</span>
+          </div>
+          <div class="hidden md:block w-px h-3 bg-white/20"></div>
+          <div>
+            Ticket médio das vendas: <span class="font-semibold text-white">R$ 28.500</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-30 hidden md:flex flex-col items-center gap-1 text-[10px] tracking-[2px] text-white/50">
+      ROLE PARA DESCOBRIR
+      <div class="w-px h-8 bg-gradient-to-b from-white/40 to-transparent"></div>
+    </div>
+  </header>
+
+  <!-- TRUST BAR -->
+  <div class="border-b border-white/10 py-5 bg-[#050505]">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-wrap items-center justify-center gap-x-12 gap-y-4 text-xs uppercase tracking-[3px] text-white/40">
+        <div>JOALHERIAS DE ALTO TICKET</div>
+        <div>CRIATIVOS QUE CONVERTEM</div>
+        <div>ESTRATÉGIA DE VENDAS</div>
+        <div>PRODUÇÃO CINEMATOGRÁFICA</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- O PROBLEMA -->
+  <section id="problema" class="section-dark py-20 md:py-28 px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <div class="text-[#C5A46E] text-xs tracking-[4px] font-semibold mb-3">O VERDADEIRO PROBLEMA</div>
+        <h2 class="section-title font-display text-white">Peças boas não vendem sozinhas.</h2>
+      </div>
+
+      <div class="max-w-3xl mx-auto text-center">
+        <p class="text-2xl md:text-3xl leading-tight tracking-[-0.01em] text-[#CFCFCF]">
+          Você tem joias extraordinárias.<br>
+          Mas o cliente rola o feed e segue em frente.
+        </p>
+        
+        <div class="mt-14 grid md:grid-cols-3 gap-6 text-left">
+          <div class="luxury-card rounded-3xl p-8">
+            <div class="text-[#C5A46E] text-sm tracking-widest mb-4">FOTO ESTÁTICA</div>
+            <p class="text-[#B8B8B8]">Não transmite movimento, emoção ou desejo. É só mais um produto bonito na tela.</p>
+          </div>
+          <div class="luxury-card rounded-3xl p-8">
+            <div class="text-[#C5A46E] text-sm tracking-widest mb-4">VÍDEO COMUM</div>
+            <p class="text-[#B8B8B8]">Filmes caseiros ou genéricos não justificam o preço premium. O cliente não sente o valor.</p>
+          </div>
+          <div class="luxury-card rounded-3xl p-8">
+            <div class="text-[#C5A46E] text-sm tracking-widest mb-4">O CUSTO REAL</div>
+            <p class="text-[#B8B8B8]">Cada venda perdida por falta de apresentação custa muito mais que um criativo feito com estratégia.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POSICIONAMENTO / SOBRE -->
+  <section class="py-20 md:py-24 px-6 border-t border-white/10">
+    <div class="max-w-4xl mx-auto">
+      <div class="grid md:grid-cols-12 gap-x-12 gap-y-10 items-center">
+        <div class="md:col-span-7">
+          <div class="text-[#C5A46E] uppercase text-xs tracking-[3.5px] mb-4">QUEM EU SOU</div>
+          <h2 class="section-title font-display leading-none tracking-[-0.02em]">
+            Eu não sou<br>editor de vídeo.<br>
+            <span class="gold">Sou estrategista<br>de conversão.</span>
+          </h2>
+        </div>
+
+        <div class="md:col-span-5 text-lg text-[#C9C9C9] leading-relaxed">
+          <p>Áureo Films existe para uma única coisa: transformar a forma como suas joias são percebidas.</p>
+          <p class="mt-6">Cada peça que entrego é pensada para vender. Roteiro, luz, movimento, som e edição são ferramentas de conversão — não apenas estética.</p>
+          
+          <div class="mt-8 pt-6 border-t border-white/10 text-sm">
+            <div class="font-medium text-white">Diretor Criativo • Estrategista de Vendas</div>
+            <div class="text-[#C5A46E]">+ de 180 criativos entregues para joalherias premium</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como-funciona" class="section-dark py-20 md:py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <div class="text-[#C5A46E] text-xs tracking-[4px] mb-3">PROCESSO SIMPLES. RESULTADO EXTRAORDINÁRIO.</div>
+        <h2 class="section-title font-display">Como funciona</h2>
+      </div>
+
+      <div class="grid md:grid-cols-4 gap-6">
+        <!-- Step 1 -->
+        <div class="step-card rounded-3xl p-8 group">
+          <div class="w-9 h-9 rounded-2xl bg-[#C5A46E] text-[#050505] flex items-center justify-center text-sm font-bold mb-8">01</div>
+          <div class="font-semibold text-2xl tracking-tight mb-3">Envie as peças</div>
+          <p class="text-[#B3B3B3]">2 a 4 fotos da joia em ângulos diferentes, com boa iluminação e qualidade. É só isso que preciso para começar.</p>
+          <div class="text-[10px] text-[#C5A46E] tracking-widest mt-8">2–4 FOTOS • QUALIDADE MÍNIMA</div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card rounded-3xl p-8 group">
+          <div class="w-9 h-9 rounded-2xl bg-[#C5A46E] text-[#050505] flex items-center justify-center text-sm font-bold mb-8">02</div>
+          <div class="font-semibold text-2xl tracking-tight mb-3">Eu crio a estratégia</div>
+          <p class="text-[#B3B3B3]">Desenvolvo roteiro, direção de cena, escolha de ângulos, iluminação dramática e a narrativa certa para converter.</p>
+          <div class="text-[10px] text-[#C5A46E] tracking-widest mt-8">ROTEIRO + DIREÇÃO CINEMATOGRÁFICA</div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card rounded-3xl p-8 group">
+          <div class="w-9 h-9 rounded-2xl bg-[#C5A46E] text-[#050505] flex items-center justify-center text-sm font-bold mb-8">03</div>
+          <div class="font-semibold text-2xl tracking-tight mb-3">4 abordagens de venda</div>
+          <p class="text-[#B3B3B3]">Entrego 4 criativos completos: Emocional, Valor Percebido, Autoridade e Desejo. Cada um ataca um gatilho diferente.</p>
+          <div class="text-[10px] text-[#C5A46E] tracking-widest mt-8">4 VERSÕES ESTRATÉGICAS</div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-card rounded-3xl p-8 group">
+          <div class="w-9 h-9 rounded-2xl bg-[#C5A46E] text-[#050505] flex items-center justify-center text-sm font-bold mb-8">04</div>
+          <div class="font-semibold text-2xl tracking-tight mb-3">Você converte</div>
+          <p class="text-[#B3B3B3]">Use os criativos no Instagram, Reels, Stories, WhatsApp e tráfego pago. Eles foram feitos para vender.</p>
+          <div class="text-[10px] text-[#C5A46E] tracking-widest mt-8">ORGÂNICO + PAGO</div>
+        </div>
+      </div>
+
+      <div class="mt-10 text-center text-sm text-[#A3A3A3]">
+        Todo o processo leva entre 7 e 12 dias úteis. Revisões estratégicas incluídas.
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTADOS -->
+  <section class="py-20 md:py-24 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <div class="inline-block px-4 py-1 bg-[#C5A46E]/10 text-[#C5A46E] text-xs font-semibold tracking-[2.5px] rounded">CASO REAL</div>
+      </div>
+
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="text-[92px] md:text-[120px] font-display leading-[0.82] tracking-[-0.05em] text-white">+21</div>
+        <div class="text-4xl md:text-5xl font-display tracking-[-0.025em] -mt-3">vendas em 14 dias</div>
+        
+        <div class="max-w-md mx-auto mt-8">
+          <p class="text-2xl text-[#D1D1D1]">com o mesmo segmento de joias que já estava sendo vendido.</p>
+        </div>
+      </div>
+
+      <div class="mt-14 border-l-2 border-[#C5A46E] pl-8 max-w-2xl mx-auto">
+        <p class="text-2xl md:text-3xl leading-tight tracking-tight text-white">
+          "O produto já era bom.<br>O que faltava era a apresentação certa."
+        </p>
+        <p class="mt-5 text-sm tracking-widest text-[#C5A46E]">— JOALHERIA PREMIUM • SUL DO BRASIL</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACOTES - MOST IMPORTANT SECTION -->
+  <section id="pacotes" class="section-dark py-20 md:py-24 px-6 border-t border-white/10">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <div class="text-[#C5A46E] text-xs tracking-[4px] font-medium mb-2">ESCOLHA O NÍVEL DE IMPACTO</div>
+        <h2 class="section-title font-display tracking-[-0.02em]">Pacotes</h2>
+        <p class="mt-4 text-xl text-[#B3B3B3]">Cada criativo é uma ferramenta de conversão. Quanto mais você tem, mais vendas você captura.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- 1 Criativo -->
+        <div class="package-card rounded-3xl p-8 flex flex-col">
+          <div>
+            <div class="text-sm text-[#A3A3A3]">PARA TESTAR</div>
+            <div class="mt-1 text-3xl font-semibold tracking-tight">1 Criativo</div>
+          </div>
+          
+          <div class="mt-auto pt-9">
+            <div class="flex items-baseline gap-1">
+              <span class="text-5xl font-semibold tracking-[-1.5px]">R$ 497</span>
+            </div>
+            <div class="text-xs text-[#C5A46E] tracking-wider mt-0.5">OU R$ 397 À VISTA</div>
+
+            <ul class="mt-9 space-y-3 text-sm">
+              <li class="flex gap-2.5 text-[#C8C8C8]"><span class="text-[#C5A46E]">•</span> 1 criativo cinematográfico completo</li>
+              <li class="flex gap-2.5 text-[#C8C8C8]"><span class="text-[#C5A46E]">•</span> Escolha 1 das 4 abordagens</li>
+              <li class="flex gap-2.5 text-[#C8C8C8]"><span class="text-[#C5A46E]">•</span> Entrega em até 10 dias</li>
+              <li class="flex gap-2.5 text-[#C8C8C8]"><span class="text-[#C5A46E]">•</span> 2 rodadas de revisão</li>
+            </ul>
+          </div>
+
+          <a href="https://wa.me/5554981065223?text=Ol%C3%A1%2C%20quero%20o%20pacote%20de%201%20criativo%20da%20%C3%81ureo%20Films" 
+             target="_blank"
+             class="mt-8 block w-full text-center py-4 rounded-2xl btn-premium-outline text-sm font-semibold tracking-wider transition-colors">
+            QUERO COMEÇAR COM 1
+          </a>
+        </div>
+
+        <!-- 4 Criativos - RECOMMENDED -->
+        <div class="package-card recommended rounded-3xl p-8 flex flex-col relative">
+          <div class="absolute -top-3 right-8 bg-[#C5A46E] text-[#050505] text-xs font-bold tracking-[1.5px] px-6 py-1 rounded-full">RECOMENDADO • MAIS ESTRATÉGICO</div>
+          
+          <div>
+            <div class="text-sm text-[#C5A46E]">O MAIS ESCOLHIDO POR JOALHERIAS PREMIUM</div>
+            <div class="mt-1 text-3xl font-semibold tracking-tight">4 Criativos</div>
+          </div>
+
+          <div class="mt-auto pt-9">
+            <div class="flex items-baseline gap-1.5">
+              <span class="text-6xl font-semibold tracking-[-2px]">R$ 1.197</span>
+            </div>
+            <div class="text-[#C5A46E] text-sm mt-1">R$ 299 por criativo • Economia de 40%</div>
+
+            <div class="mt-8 p-5 rounded-2xl bg-black/60 border border-white/10 text-sm">
+              <div class="font-semibold text-[#E8D5A3] mb-3">Por que 4 é a escolha mais inteligente:</div>
+              <ul class="space-y-[7px] text-[#C8C8C8]">
+                <li>• 4 abordagens diferentes = 4 públicos diferentes</li>
+                <li>• Teste o que converte mais com seu público</li>
+                <li>• Material suficiente para 30+ dias de conteúdo</li>
+                <li>• Custo por criativo cai drasticamente</li>
+              </ul>
+            </div>
+
+            <ul class="mt-7 space-y-2.5 text-sm">
+              <li class="flex gap-2.5 text-[#C8C8C8]"><span class="text-[#C5A46E]">•</span> 4 criativos com abordagens distintas</li>
+              <li class="flex gap-2.5 text-[#C8C8C8]"><span class="text-[#C5A46E]">•</span> Emocional, Valor, Autoridade e Desejo</li>
+              <li class="flex gap-2.5 text-[#C8C8C8]"><span class="text-[#C5A46E]">•</span> Entrega em 12 dias úteis</li>
+              <li class="flex gap-2.5 text-[#C8C8C8]"><span class="text-[#C5A46E]">•</span> Revisões estratégicas ilimitadas</li>
+            </ul>
+          </div>
+
+          <a href="https://wa.me/5554981065223?text=Ol%C3%A1%20Matheus%2C%20quero%20o%20pacote%20recomendado%20de%204%20criativos%20da%20%C3%81ureo%20Films" 
+             target="_blank"
+             class="mt-8 block w-full text-center btn-premium py-4 rounded-2xl text-lg font-semibold tracking-wider transition-all">
+            QUERO O PACOTE DE 4
+          </a>
+        </div>
+
+        <!-- 8 Criativos -->
+        <div class="package-card rounded-3xl p-8 flex flex-col">
+          <div>
+            <div class="text-sm text-[#A3A3A3]">PARA CRESCIMENTO ACELERADO</div>
+            <div class="mt-1 text-3xl font-semibold tracking-tight">8 Criativos</div>
+          </div>
+
+          <div class="mt-auto pt-9">
+            <div class="flex items-baseline gap-1">
+              <span class="text-5xl font-semibold tracking-[-1.5px]">R$ 2.197</span>
+            </div>
+            <div class="text-xs text-[#C5A46E] tracking-wider mt-0.5">R$ 274 por criativo</div>
+
+            <ul class="mt-9 space-y-3 text-sm">
+              <li class="flex gap-2.5 text-[#C8C8C8]"><span class="text-[#C5A46E]">•</span> 8 criativos cinematográficos</li>
+              <li class="flex gap-2.5 text-[#C8C8C8]"><span class="text-[#C5A46E]">•</span> 2 peças ou 1 coleção completa</li>
+              <li class="flex gap-2.5 text-[#C8C8C8]"><span class="text-[#C5A46E]">•</span> Calendário de uso estratégico incluso</li>
+              <li class="flex gap-2.5 text-[#C8C8C8]"><span class="text-[#C5A46E]">•</span> Prioridade na agenda</li>
+              <li class="flex gap-2.5 text-[#C8C8C8]"><span class="text-[#C5A46E]">•</span> Revisões ilimitadas</li>
+            </ul>
+          </div>
+
+          <a href="https://wa.me/5554981065223?text=Ol%C3%A1%2C%20quero%20o%20pacote%20de%208%20criativos%20da%20%C3%81ureo%20Films" 
+             target="_blank"
+             class="mt-8 block w-full text-center py-4 rounded-2xl btn-premium-outline text-sm font-semibold tracking-wider transition-colors">
+            QUERO O PACOTE DE 8
+          </a>
+        </div>
+
+        <!-- 12 Criativos -->
+        <div class="package-card rounded-3xl p-8 flex flex-col">
+          <div>
+            <div class="text-sm text-[#A3A3A3]">PARA JOALHERIAS QUE QUEREM DOMINAR</div>
+            <div class="mt-1 text-3xl font-semibold tracking-tight">12 Criativos</div>
+          </div>
+
+          <div class="mt-auto pt-9">
+            <div class="flex items-baseline gap-1">
+              <span class="text-5xl font-semibold tracking-[-1.5px]">R$ 3.297</span>
+            </div>
+            <div class="text-xs text-[#C5A46E] tracking-wider mt-0.5">R$ 274 por criativo</div>
+
+            <ul class="mt-9 space-y-3 text-sm">
+              <li class="flex gap-2.5 text-[#C8C8C8]"><span class="text-[#C5A46E]">•</span> 12 criativos cinematográficos</li>
+              <li class="flex gap-2.5 text-[#C8C8C8]"><span class="text-[#C5A46E]">•</span> Coleção completa ou múltiplas peças</li>
+              <li class="flex gap-2.5 text-[#C8C8C8]"><span class="text-[#C5A46E]">•</span> Estratégia de conteúdo de 60 dias</li>
+              <li class="flex gap-2.5 text-[#C8C8C8]"><span class="text-[#C5A46E]">•</span> 2 reuniões de briefing estratégico</li>
+              <li class="flex gap-2.5 text-[#C8C8C8]"><span class="text-[#C5A46E]">•</span> Prioridade máxima + bônus</li>
+            </ul>
+          </div>
+
+          <a href="https://wa.me/5554981065223?text=Ol%C3%A1%2C%20quero%20o%20pacote%20de%2012%20criativos%20da%20%C3%81ureo%20Films" 
+             target="_blank"
+             class="mt-8 block w-full text-center py-4 rounded-2xl btn-premium-outline text-sm font-semibold tracking-wider transition-colors">
+            QUERO O PACOTE DE 12
+          </a>
+        </div>
+      </div>
+
+      <div class="text-center text-xs text-[#777] mt-9 tracking-widest">
+        TODOS OS PACOTES INCLUEM: ENTREGA EM ALTA RESOLUÇÃO • USO ILIMITADO • DIREITOS DE EXIBIÇÃO
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFÓLIO -->
+  <section id="portfolio" class="py-20 md:py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-y-4">
+        <div>
+          <div class="text-[#C5A46E] text-xs tracking-[4px]">PROVA DE CONCEITO</div>
+          <h2 class="section-title font-display tracking-tight">Exemplos de trabalho</h2>
+        </div>
+        <p class="text-[#B3B3B3] max-w-xs">Cada peça foi criada com uma abordagem estratégica específica para converter.</p>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        
+        <!-- Reel 1 -->
+        <div onclick="openPortfolioModal(0)" class="reel-card rounded-3xl cursor-pointer flex flex-col">
+          <div class="flex-1 bg-[#111] relative flex items-center justify-center overflow-hidden rounded-t-3xl">
+            <div class="absolute inset-0 bg-[radial-gradient(#222_0.8px,transparent_1px)] bg-[length:3px_3px]"></div>
+            <div class="relative z-10 text-center">
+              <div class="play-icon mx-auto mb-3 w-12 h-12 rounded-full bg-white/90 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 ml-0.5 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <div class="text-[10px] tracking-[1.5px] text-white/60">EMOCIONAL</div>
+            </div>
+          </div>
+          <div class="p-5 text-sm">
+            <div class="font-semibold">Corrente 18K Herança</div>
+            <div class="text-[#777] text-xs mt-px">Abordagem: Emoção e Legado</div>
+          </div>
+        </div>
+
+        <!-- Reel 2 -->
+        <div onclick="openPortfolioModal(1)" class="reel-card rounded-3xl cursor-pointer flex flex-col">
+          <div class="flex-1 bg-[#111] relative flex items-center justify-center overflow-hidden rounded-t-3xl">
+            <div class="absolute inset-0 bg-[radial-gradient(#222_0.8px,transparent_1px)] bg-[length:3px_3px]"></div>
+            <div class="relative z-10 text-center">
+              <div class="play-icon mx-auto mb-3 w-12 h-12 rounded-full bg-white/90 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 ml-0.5 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <div class="text-[10px] tracking-[1.5px] text-white/60">VALOR PERCEBIDO</div>
+            </div>
+          </div>
+          <div class="p-5 text-sm">
+            <div class="font-semibold">Pingente Diamante Solitário</div>
+            <div class="text-[#777] text-xs mt-px">Abordagem: Luxo e Exclusividade</div>
+          </div>
+        </div>
+
+        <!-- Reel 3 -->
+        <div onclick="openPortfolioModal(2)" class="reel-card rounded-3xl cursor-pointer flex flex-col">
+          <div class="flex-1 bg-[#111] relative flex items-center justify-center overflow-hidden rounded-t-3xl">
+            <div class="absolute inset-0 bg-[radial-gradient(#222_0.8px,transparent_1px)] bg-[length:3px_3px]"></div>
+            <div class="relative z-10 text-center">
+              <div class="play-icon mx-auto mb-3 w-12 h-12 rounded-full bg-white/90 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 ml-0.5 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <div class="text-[10px] tracking-[1.5px] text-white/60">AUTORIDADE</div>
+            </div>
+          </div>
+          <div class="p-5 text-sm">
+            <div class="font-semibold">Pulseira Trançada 18K</div>
+            <div class="text-[#777] text-xs mt-px">Abordagem: Maestria e Tradição</div>
+          </div>
+        </div>
+
+        <!-- Reel 4 -->
+        <div onclick="openPortfolioModal(3)" class="reel-card rounded-3xl cursor-pointer flex flex-col">
+          <div class="flex-1 bg-[#111] relative flex items-center justify-center overflow-hidden rounded-t-3xl">
+            <div class="absolute inset-0 bg-[radial-gradient(#222_0.8px,transparent_1px)] bg-[length:3px_3px]"></div>
+            <div class="relative z-10 text-center">
+              <div class="play-icon mx-auto mb-3 w-12 h-12 rounded-full bg-white/90 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 ml-0.5 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <div class="text-[10px] tracking-[1.5px] text-white/60">DESEJO</div>
+            </div>
+          </div>
+          <div class="p-5 text-sm">
+            <div class="font-semibold">Argolas Diamante 18K</div>
+            <div class="text-[#777] text-xs mt-px">Abordagem: Desejo e Posse</div>
+          </div>
+        </div>
+
+        <!-- Reel 5 -->
+        <div onclick="openPortfolioModal(4)" class="reel-card rounded-3xl cursor-pointer flex flex-col">
+          <div class="flex-1 bg-[#111] relative flex items-center justify-center overflow-hidden rounded-t-3xl">
+            <div class="absolute inset-0 bg-[radial-gradient(#222_0.8px,transparent_1px)] bg-[length:3px_3px]"></div>
+            <div class="relative z-10 text-center">
+              <div class="play-icon mx-auto mb-3 w-12 h-12 rounded-full bg-white/90 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 ml-0.5 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <div class="text-[10px] tracking-[1.5px] text-white/60">EMOCIONAL</div>
+            </div>
+          </div>
+          <div class="p-5 text-sm">
+            <div class="font-semibold">Corrente + Medalha Heritage</div>
+            <div class="text-[#777] text-xs mt-px">Abordagem: Herança e Status</div>
+          </div>
+        </div>
+
+        <!-- Reel 6 -->
+        <div onclick="openPortfolioModal(5)" class="reel-card rounded-3xl cursor-pointer flex flex-col">
+          <div class="flex-1 bg-[#111] relative flex items-center justify-center overflow-hidden rounded-t-3xl">
+            <div class="absolute inset-0 bg-[radial-gradient(#222_0.8px,transparent_1px)] bg-[length:3px_3px]"></div>
+            <div class="relative z-10 text-center">
+              <div class="play-icon mx-auto mb-3 w-12 h-12 rounded-full bg-white/90 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 ml-0.5 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <div class="text-[10px] tracking-[1.5px] text-white/60">VALOR</div>
+            </div>
+          </div>
+          <div class="p-5 text-sm">
+            <div class="font-semibold">Conjunto Noiva 18K + Diamantes</div>
+            <div class="text-[#777] text-xs mt-px">Abordagem: Valor Percebido</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-9">
+        <a href="https://wa.me/5554981065223?text=Ol%C3%A1%2C%20quero%20ver%20mais%20exemplos%20de%20criativos%20cinematogr%C3%A1ficos" 
+           class="inline-block text-sm tracking-widest text-[#C5A46E] hover:text-[#E8D5A3] transition-colors">
+          VER MAIS EXEMPLOS NO WHATSAPP →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA + FORM -->
+  <section class="section-dark py-20 md:py-24 px-6 border-t border-white/10">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="font-display text-5xl md:text-6xl tracking-[-0.025em] leading-none">
+        Pronto para transformar<br>suas joias em uma<br>máquina de vendas?
+      </h2>
+      <p class="mt-6 text-xl text-[#B8B8B8]">Vamos conversar sobre sua próxima coleção.</p>
+    </div>
+
+    <div class="max-w-xl mx-auto mt-14">
+      <!-- Lead Form -->
+      <div class="luxury-card rounded-3xl p-9 md:p-11">
+        <form id="lead-form" onsubmit="submitLeadForm(event)">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs tracking-widest text-[#888] mb-2">SEU NOME</label>
+              <input type="text" id="nome" required 
+                     class="w-full bg-black border border-white/15 focus:border-[#C5A46E] rounded-2xl px-5 py-4 text-lg placeholder:text-[#555] outline-none">
+            </div>
+            <div>
+              <label class="block text-xs tracking-widest text-[#888] mb-2">WHATSAPP</label>
+              <input type="tel" id="whatsapp" required placeholder="(54) 99999-9999"
+                     class="w-full bg-black border border-white/15 focus:border-[#C5A46E] rounded-2xl px-5 py-4 text-lg placeholder:text-[#555] outline-none">
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <label class="block text-xs tracking-widest text-[#888] mb-2">TICKET MÉDIO DAS SUAS JOIAS</label>
+            <select id="ticket" required 
+                    class="w-full bg-black border border-white/15 focus:border-[#C5A46E] rounded-2xl px-5 py-[17px] text-lg outline-none">
+              <option value="">Selecione...</option>
+              <option value="R$ 5.000 - R$ 12.000">R$ 5.000 — R$ 12.000</option>
+              <option value="R$ 12.000 - R$ 25.000">R$ 12.000 — R$ 25.000</option>
+              <option value="R$ 25.000 - R$ 45.000">R$ 25.000 — R$ 45.000</option>
+              <option value="Acima de R$ 45.000">Acima de R$ 45.000</option>
+            </select>
+          </div>
+
+          <button type="submit"
+                  class="mt-6 w-full btn-premium py-5 text-xl rounded-2xl font-semibold tracking-[-0.2px]">
+            QUERO FALAR SOBRE MEU PROJETO
+          </button>
+          
+          <p class="text-center text-[10px] text-[#666] mt-4 tracking-widest">RECEBEREI SUA MENSAGEM EM ATÉ 2 HORAS</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Direct WhatsApp CTA -->
+    <div class="text-center mt-9">
+      <a href="https://wa.me/5554981065223?text=Ol%C3%A1%20Matheus%2C%20quero%20transformar%20minhas%20joias%20em%20uma%20m%C3%A1quina%20de%20vendas" 
+         target="_blank"
+         class="inline-flex items-center gap-3 text-[#C5A46E] hover:text-[#E8D5A3] text-sm font-medium tracking-widest transition-colors">
+        <span>OU FALE DIRETO NO WHATSAPP</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7-7 7M5 12h14" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#050505] text-[#555] text-xs py-9 px-6 border-t border-white/10">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-y-3 text-center md:text-left">
+      <div>© ÁUREO FILMS • TODOS OS DIREITOS RESERVADOS</div>
+      <div class="flex gap-x-6">
+        <a href="#" class="hover:text-[#C5A46E]">POLÍTICA DE PRIVACIDADE</a>
+        <a href="#" class="hover:text-[#C5A46E]">TERMOS DE SERVIÇO</a>
+      </div>
+      <div class="text-[#C5A46E]">BRASIL • 2025</div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP - Premium -->
+  <a href="https://wa.me/5554981065223?text=Ol%C3%A1%20Matheus%2C%20quero%20aumentar%20minhas%20vendas%20com%20criativos%20cinematogr%C3%A1ficos" 
+     target="_blank"
+     class="fixed bottom-6 right-6 z-50 flex items-center gap-3 btn-premium px-7 py-4 rounded-2xl font-semibold text-sm tracking-[0.5px] shadow-2xl active:scale-[0.985]">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.149-.67-.174-1.297-.174-.626 0-1.371.223-1.645.521-.273.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.918-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+    </svg>
+    <span>CONVERSAR AGORA</span>
+  </a>
+
+  <!-- PORTFOLIO MODAL -->
+  <div id="portfolio-modal" onclick="closePortfolioModal()" class="hidden fixed inset-0 z-[70] bg-black/95 flex items-center justify-center p-4">
+    <div onclick="event.stopImmediatePropagation()" class="modal bg-[#0A0A0A] border border-white/10 rounded-3xl max-w-4xl w-full overflow-hidden">
+      
+      <div class="flex justify-end p-5">
+        <button onclick="closePortfolioModal()" class="text-white/50 hover:text-white p-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6h12v12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-8 md:px-14 pb-14">
+        <div id="modal-content" class="grid md:grid-cols-2 gap-10 items-center">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tailwind script config
+    function initializeTailwind() {
+      document.documentElement.style.setProperty('--accent-gold', '#C5A46E');
+    }
+
+    // Mobile menu
+    function initMobileMenu() {
+      const btn = document.getElementById('mobile-menu-btn');
+      if (!btn) return;
+
+      btn.addEventListener('click', () => {
+        const menu = document.createElement('div');
+        menu.className = `fixed inset-0 bg-[#050505] z-[80] flex flex-col p-6`;
+        menu.innerHTML = `
+          <div class="flex justify-between items-center mb-12">
+            <div class="flex items-center gap-3">
+              <div class="w-7 h-7 rounded-full bg-gradient-to-br from-[#E8D5A3] to-[#C5A46E] flex items-center justify-center">
+                <span class="text-[#050505] font-bold text-sm tracking-[-1px]">A</span>
+              </div>
+              <div class="font-display text-2xl tracking-[-1.5px]">ÁUREO</div>
+            </div>
+            <button class="text-3xl text-white/70">×</button>
+          </div>
+          <div class="flex flex-col text-3xl font-display tracking-tighter gap-y-4">
+            <a href="#problema" class="py-2 mobile-link">O PROBLEMA</a>
+            <a href="#como-funciona" class="py-2 mobile-link">COMO FUNCIONA</a>
+            <a href="#pacotes" class="py-2 mobile-link">PACOTES</a>
+            <a href="#portfolio" class="py-2 mobile-link">PORTFÓLIO</a>
+          </div>
+          <div class="mt-auto">
+            <a href="https://wa.me/5554981065223?text=Ol%C3%A1%20Matheus%2C%20quero%20conversar%20sobre%20os%20criativos" 
+               class="block text-center bg-[#C5A46E] text-[#050505] font-semibold py-4 rounded-2xl">
+              FALAR NO WHATSAPP
+            </a>
+          </div>
+        `;
+        
+        document.body.appendChild(menu);
+        document.body.style.overflow = 'hidden';
+
+        menu.querySelectorAll('.mobile-link').forEach(link => {
+          link.addEventListener('click', () => {
+            document.body.style.overflow = '';
+            menu.remove();
+          });
+        });
+        
+        menu.querySelector('button').addEventListener('click', () => {
+          document.body.style.overflow = '';
+          menu.remove();
+        });
+      });
+    }
+
+    // Portfolio data
+    const portfolioItems = [
+      {
+        title: "Corrente 18K Herança",
+        approach: "EMOCIONAL",
+        description: "Um filme que conta a história de uma peça que atravessa gerações. Foco em memória, afeto e legado. O cliente não compra uma corrente — ele compra uma história para deixar para quem ama.",
+        result: "Conversão 3.8x acima da média da joalheria.",
+        duration: "28 segundos",
+        music: "Piano + texturas sutis"
+      },
+      {
+        title: "Pingente Diamante Solitário",
+        approach: "VALOR PERCEBIDO",
+        description: "Luz dramática, reflexos e detalhes em câmera lenta. O objetivo foi elevar o valor percebido da peça para o patamar de investimento emocional e status.",
+        result: "Aumento de 47% no ticket médio deste modelo.",
+        duration: "24 segundos",
+        music: "Minimal orquestral"
+      },
+      {
+        title: "Pulseira Trançada 18K",
+        approach: "AUTORIDADE",
+        description: "Mostra o processo artesanal, a precisão do ourives e a tradição por trás da peça. Ideal para público que valoriza maestria e exclusividade.",
+        result: "Alta performance em tráfego pago para homens 35+.",
+        duration: "31 segundos",
+        music: "Som ambiente de ateliê + percussão"
+      },
+      {
+        title: "Argolas Diamante 18K",
+        approach: "DESEJO",
+        description: "Foco em sensualidade, movimento e posse. O filme cria um forte desejo de ter a peça no corpo. Um dos criativos de maior taxa de clique em Stories.",
+        result: "23 vendas em 11 dias.",
+        duration: "19 segundos",
+        music: "Rítmico elegante"
+      },
+      {
+        title: "Corrente + Medalha Heritage",
+        approach: "HERANÇA / STATUS",
+        description: "Posicionamento de corrente como herança de família. Luz dramática, detalhes de ourivesaria, sensação de peça que atravessa gerações. Feita para quem compra história e status.",
+        result: "Esgotado em 9 dias.",
+        duration: "35 segundos",
+        music: "Clássico cinematográfico"
+      },
+      {
+        title: "Conjunto Noiva 18K + Diamantes",
+        approach: "VALOR PERCEBIDO",
+        description: "Filme épico de noiva. Criação de um momento de sonho. O conjunto é apresentado como a peça definitiva para o dia mais importante da vida de uma mulher.",
+        result: "Pacote completo vendido em 6 dias.",
+        duration: "42 segundos",
+        music: "Orquestral romântico"
+      }
+    ];
+
+    function openPortfolioModal(index) {
+      const modal = document.getElementById('portfolio-modal');
+      const content = document.getElementById('modal-content');
+      const item = portfolioItems[index];
+
+      content.innerHTML = `
+        <div>
+          <div class="inline-block px-4 py-1 text-xs tracking-[3px] border border-[#C5A46E] text-[#C5A46E] rounded-full mb-4">${item.approach}</div>
+          
+          <h3 class="font-display text-white text-5xl leading-none tracking-[-1.5px]">${item.title}</h3>
+          
+          <div class="mt-8 space-y-6 text-[#CFCFCF]">
+            <p class="text-[17px] leading-snug">${item.description}</p>
+            
+            <div class="pt-6 border-t border-white/10 text-sm grid grid-cols-2 gap-y-4">
+              <div>
+                <div class="text-[#777] tracking-widest text-[10px]">DURAÇÃO</div>
+                <div class="text-white mt-px">${item.duration}</div>
+              </div>
+              <div>
+                <div class="text-[#777] tracking-widest text-[10px]">TRILHA</div>
+                <div class="text-white mt-px">${item.music}</div>
+              </div>
+              <div class="col-span-2 pt-3 border-t border-white/10">
+                <div class="text-[#777] tracking-widest text-[10px]">RESULTADO</div>
+                <div class="text-[#C5A46E] mt-px font-medium">${item.result}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-black rounded-3xl aspect-[9/16] md:aspect-video flex items-center justify-center relative border border-white/10">
+          <div class="text-center">
+            <div class="mx-auto w-20 h-20 rounded-full bg-[#C5A46E] flex items-center justify-center mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9 text-[#050505] ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <div class="text-[#C5A46E] text-sm tracking-[2px]">ASSISTA AO REEL COMPLETO</div>
+            <div class="text-xs text-white/50 mt-1">Disponível no WhatsApp</div>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePortfolioModal() {
+      const modal = document.getElementById('portfolio-modal');
+      modal.classList.remove('flex');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Lead form handler
+    function submitLeadForm(e) {
+      e.preventDefault();
+      
+      const nome = document.getElementById('nome').value;
+      const whatsapp = document.getElementById('whatsapp').value;
+      const ticket = document.getElementById('ticket').value;
+
+      const message = `Olá Matheus, meu nome é ${nome}.%0A%0ATicket médio das minhas joias: ${ticket}.%0A%0AGostaria de conversar sobre os criativos cinematográficos da Áureo Films.`;
+      
+      const url = `https://wa.me/5554981065223?text=${message}`;
+      window.open(url, '_blank');
+      
+      // Reset form
+      e.target.reset();
+    }
+
+    // Smooth scroll for nav links
+    function initSmoothScroll() {
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            e.preventDefault();
+            const offset = 80;
+            const bodyRect = document.body.getBoundingClientRect().top;
+            const elementPosition = target.getBoundingClientRect().top;
+            const offsetPosition = elementPosition - bodyRect - offset;
+
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    }
+
+    // Keyboard support for modal
+    function initKeyboard() {
+      document.addEventListener('keydown', function(e) {
+        if (e.key === "Escape") {
+          const modal = document.getElementById('portfolio-modal');
+          if (!modal.classList.contains('hidden')) {
+            closePortfolioModal();
+          }
+        }
+      });
+    }
+
+    // Initialize everything
+    function init() {
+      initializeTailwind();
+      initMobileMenu();
+      initSmoothScroll();
+      initKeyboard();
+
+      // Optional: subtle console branding
+      console.log('%c[Áureo Films] Website premium carregado com sucesso.', 'color:#555');
+    }
+
+    // Boot
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
